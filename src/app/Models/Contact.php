@@ -26,4 +26,18 @@ class Contact extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function getGenderTextAttribute()
+    {
+        switch ($this->gender) {
+            case 1:
+                return '男性';
+            case 2:
+                return '女性';
+            case 3:
+                return 'その他';
+            default:
+                return '不明';
+        }
+    }
 }

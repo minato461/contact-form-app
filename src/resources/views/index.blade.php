@@ -22,7 +22,7 @@
     
     // 結合後の電話番号を分割し、パーツに格納
     if ($combinedTel) {
-        if (strlen($combinedTel) == 10) { 
+        if (strlen($combinedTel) == 10) {
             $telParts['tel'] = substr($combinedTel, 0, 3);
             $telParts['tel2'] = substr($combinedTel, 3, 3);
             $telParts['tel3'] = substr($combinedTel, 6, 4);
@@ -78,8 +78,7 @@
             <div class="form__group">
                 <label class="form__label">性別 <span class="required">※</span></label>
                 <div class="form__input form__input--radio">
-                    @php 
-                        // ★修正箇所
+                    @php
                         $genderValue = $getValue('gender', $contactData) ?: '1'; 
                     @endphp
                     <label>
@@ -144,7 +143,7 @@
             <div class="form__group">
                 <label class="form__label">お問い合わせの種類 <span class="required">※</span></label>
                 <div class="form__input">
-                    @php 
+                    @php
                         // ★修正箇所
                         $categoryValue = $getValue('category_id', $contactData); 
                     @endphp
