@@ -6,13 +6,15 @@ use App\Http\Requests\ContactRequest;
 use App\Models\Contact;
 use App\Models\Category;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
     public function index()
     {
         $categories = Category::all();
-        return view('index', compact('categories'));
+        $contactData = session('contact_data');
+        return view('index', compact('categories', 'contactData'));
     }
 
     public function confirm(ContactRequest $request)
@@ -43,6 +45,6 @@ class ContactController extends Controller
 
         session()->forget('contact_data');
 
-        return view('thanks');
+        return redirect()->route('contact.thanks');
     }
 }

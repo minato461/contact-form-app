@@ -15,6 +15,15 @@ class CreateContactsTable extends Migration
     {
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
+            $table->string('first_name', 255);
+            $table->string('last_name', 255);
+            $table->tinyInteger('gender');
+            $table->string('email', 255);
+            $table->char('tel', 20);
+            $table->string('address', 255);
+            $table->string('building', 255)->nullable();
+            $table->text('detail');
             $table->timestamps();
         });
     }

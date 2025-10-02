@@ -21,6 +21,21 @@ class ContactRequest extends FormRequest
      *
      * @return array
      */
+
+    protected function prepareForValidation()
+    {
+        // tel, tel2, tel3をハイフンなしで結合
+        $combinedTel = $this->tel . $this->tel2 . $this->tel3;
+
+        $this->merge([
+            // 元々のバリデーション対象である 'tel' を結合後の値で上書き
+            'tel' => $combinedTel,
+
+            // tel2とtel3はバリデーション後に不要なので、リクエストデータから除外しても良いが、
+            // 今回は index.blade.php で old() 保持のために使用していないため、そのままにしておく
+        ]);
+    }
+
     public function rules()
     {
         return [
