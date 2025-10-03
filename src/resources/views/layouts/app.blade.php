@@ -1,34 +1,50 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Contact Form App')</title> 
 
-    {{-- 共通CSSの読み込み --}}
-    <link rel="stylesheet" href="{{ asset('css/sanitize.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/common.css') }}">
-    
-    {{-- 各ページ専用のCSSを読み込むためのプレースホルダー --}}
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@yield('title', 'FashionablyLate')</title>
+
+    <link rel="stylesheet" href="{{ asset('css/sanitize.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/common.css') }}" />
+
     @yield('css')
 </head>
+
 <body>
-    {{-- ヘッダー（全てのページに表示される共通部分） --}}
-    <header>
-        <nav>
-            {{-- 管理画面へのリンクやログアウトボタンなどを配置 --}}
-        </nav>
+    <header class="header">
+        <div class="header__inner">
+            <a class="header__logo" href="/">
+                FashionablyLate
+            </a>
+
+            <nav class="header__nav">
+                @auth
+                    @if(Auth::user()->is_admin ?? false)
+                        <a href="{{ route('admin.index') }}" class="header__link">管理画面</a>
+                    @endif
+                    <form action="{{ route('logout') }}" method="post" class="header__form">
+                        @csrf
+                        <button type="submit" class="header__button">ログアウト</button>
+                    </form>
+                @else
+                    @if(Route::currentRouteName() != 'register')
+                        <a href="{{ route('register') }}" class="header__link">Register</a>
+                    @endif
+                    @if(Route::currentRouteName() != 'login')
+                        <a href="{{ route('login') }}" class="header__link">Login</a>
+                    @endif
+                @endauth
+            </nav>
+
+        </div>
     </header>
 
-    {{-- メインコンテンツの表示領域 --}}
     <main>
-        {{-- ここに各ページ（index, confirm, thanksなど）の内容が入る --}}
         @yield('content')
     </main>
-    
-    {{-- フッター（必要な場合） --}}
-    <footer>
-        {{-- コピーライトなど --}}
-    </footer>
 </body>
+
 </html>

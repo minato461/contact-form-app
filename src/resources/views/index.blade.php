@@ -1,7 +1,5 @@
 @php
-    // ContactControllerから$categories, $contactDataが渡されている前提
-    
-    // ★修正箇所: $getValue関数を定義し、old() > $contactData の順で値を決定
+
     $getValue = function($fieldName, $contactData) use ($errors) {
         if ($errors->any() && old($fieldName) !== null) {
             return old($fieldName); // バリデーションエラー時はold()を優先
@@ -12,15 +10,13 @@
         return '';
     };
 
-    // ★修正箇所: 電話番号の分割ロジック
     $combinedTel = $getValue('tel', $contactData);
     $telParts = [
         'tel' => '',  // 最初の項目
         'tel2' => '', // 2番目の項目
         'tel3' => ''  // 3番目の項目
     ];
-    
-    // 結合後の電話番号を分割し、パーツに格納
+
     if ($combinedTel) {
         if (strlen($combinedTel) == 10) {
             $telParts['tel'] = substr($combinedTel, 0, 3);
@@ -32,34 +28,27 @@
             $telParts['tel3'] = substr($combinedTel, 7, 4);
         }
     }
-    
-    // バリデーションエラー時はold()（分割値）を優先
+
     $telParts['tel'] = old('tel', $telParts['tel']);
     $telParts['tel2'] = old('tel2', $telParts['tel2']);
     $telParts['tel3'] = old('tel3', $telParts['tel3']);
 
 @endphp
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact</title>
-    {{-- 外部CSSファイルを読み込む --}}
-    <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
-</head>
-<body>
-    <header class="header">
-        <div class="header__logo">FashionablyLate</div>
-    </header>
+@extends('layouts.app')
 
+@section('title', 'Contact')
+
+@section('css')
+    <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
+@endsection
+
+@section('content')
     <div class="content">
         <h1 class="heading">Contact</h1>
 
         <form class="form" action="{{ route('contact.confirm') }}" method="post">
             @csrf
 
-            {{-- 1. お名前 (last_name, first_name) ※ --}}
             <div class="form__group">
                 <label class="form__label">お名前 <span class="required">※</span></label>
                 <div class="form__input form__input--split">
@@ -74,7 +63,6 @@
                 </div>
             </div>
 
-            {{-- 2. 性別 (gender) ※ --}}
             <div class="form__group">
                 <label class="form__label">性別 <span class="required">※</span></label>
                 <div class="form__input form__input--radio">
@@ -97,7 +85,6 @@
                 </div>
             </div>
 
-            {{-- 3. メールアドレス (email) ※ --}}
             <div class="form__group">
                 <label class="form__label">メールアドレス <span class="required">※</span></label>
                 <div class="form__input">
@@ -106,22 +93,19 @@
                 </div>
             </div>
 
-            {{-- 4. 電話番号 (tel) ※ --}}
             <div class="form__group">
                 <label class="form__label">電話番号 <span class="required">※</span></label>
                 <div class="form__input form__input--tel">
-                    {{-- ★修正箇所: $telParts を使用 --}}
                     <input type="text" name="tel" placeholder="090" value="{{ $telParts['tel'] }}">
                     <span>-</span>
                     <input type="text" name="tel2" placeholder="1234" value="{{ $telParts['tel2'] }}">
                     <span>-</span>
                     <input type="text" name="tel3" placeholder="5678" value="{{ $telParts['tel3'] }}">
-                    
+
                     @error('tel') <p class="error-message">{{ $message }}</p> @enderror
                 </div>
             </div>
-            
-            {{-- 5. 住所 (address) ※ --}}
+
             <div class="form__group">
                 <label class="form__label">住所 <span class="required">※</span></label>
                 <div class="form__input">
@@ -130,7 +114,6 @@
                 </div>
             </div>
 
-            {{-- 6. 建物名 (building) --}}
             <div class="form__group">
                 <label class="form__label">建物名</label>
                 <div class="form__input">
@@ -139,13 +122,11 @@
                 </div>
             </div>
 
-            {{-- 7. お問い合わせの種類 (category_id) ※ --}}
             <div class="form__group">
                 <label class="form__label">お問い合わせの種類 <span class="required">※</span></label>
                 <div class="form__input">
                     @php
-                        // ★修正箇所
-                        $categoryValue = $getValue('category_id', $contactData); 
+                        $categoryValue = $getValue('category_id', $contactData);
                     @endphp
                     <select name="category_id">
                         <option value="" disabled {{ $categoryValue == '' ? 'selected' : '' }}>選択してください</option>
@@ -163,7 +144,6 @@
                 </div>
             </div>
 
-            {{-- 8. お問い合わせ内容 (detail) ※ --}}
             <div class="form__group">
                 <label class="form__label">お問い合わせ内容 <span class="required">※</span></label>
                 <div class="form__input">
@@ -177,5 +157,4 @@
             </div>
         </form>
     </div>
-</body>
-</html>
+@endsection

@@ -1,35 +1,22 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-    <header class="header">
-        <div class="header__logo">FashionablyLate</div>
-        <div class="header__right">
-            <form action="{{ route('logout') }}" method="post">
-                @csrf
-                <button type="submit" class="header__button">logout</button>
-            </form>
-        </div>
-    </header>
+@extends('layouts.app')
 
+@section('title', 'Admin Dashboard')
+
+@section('css')
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}" />
+@endsection
+
+@section('content')
     <div class="content">
         <h1 class="heading">Admin</h1>
 
-        {{-- 検索フォームエリア --}}
         <div class="search-form-container">
             <form class="search-form" method="get" action="{{ route('admin.index') }}">
 
-                {{-- 名前/メールアドレス検索 --}}
                 <div class="search-item search-item--wide">
                     <input type="text" name="keyword" placeholder="名前やメールアドレスを入力してください" value="{{ request('keyword') }}" class="search-item__input">
                 </div>
 
-                {{-- 性別での検索 --}}
                 <div class="search-item">
                     <select name="gender" class="search-item__select">
                         <option value="" {{ request('gender') == '' ? 'selected' : '' }}>性別</option>
@@ -40,7 +27,6 @@
                     </select>
                 </div>
 
-                {{-- お問い合わせ種類での検索 --}}
                 <div class="search-item">
                     <select name="category_id" class="search-item__select">
                         <option value="" {{ request('category_id') == '' ? 'selected' : '' }}>お問い合わせの種類</option>
@@ -49,12 +35,10 @@
                     </select>
                 </div>
 
-                {{-- 日付での検索 --}}
                 <div class="search-item">
                     <input type="date" name="date" value="{{ request('date') }}" class="search-item__input">
                 </div>
 
-                {{-- 検索・リセットボタン --}}
                 <div class="search-button-group">
                     <button type="submit" class="button--search">検索</button>
                     <button type="button" class="button--reset" onclick="window.location='{{ route('admin.index') }}'">リセット</button>
@@ -62,13 +46,10 @@
             </form>
         </div>
 
-        {{-- ユーティリティ行 (エクスポートとページネーション) --}}
         <div class="utility-row">
             <a href="/" class="button--export">エクスポート</a>
 
             <div class="pagination-links">
-                {{-- ページネーションリンク --}}
-                {{-- {{ $contacts->links() }} を使用する想定 --}}
                 <ul class="pagination">
                     <li><a href="#">&lt;</a></li>
                     <li class="active"><span>1</span></li>
@@ -79,7 +60,6 @@
             </div>
         </div>
 
-        {{-- お問い合わせ一覧テーブル --}}
         <div class="contact-list">
             <table class="contact-table">
                 <thead>
@@ -98,7 +78,6 @@
                         <td>{{ $contact->gender_text }}</td>
                         <td>{{ $contact->email }}</td>
                         <td>{{ $contact->category->content ?? 'カテゴリ不明' }}</td>
-                        {{-- ★修正箇所: 詳細ボタンを別ページへのリンクに変更 --}}
                         <td><a href="{{ route('admin.detail', ['id' => $contact->id]) }}" class="button--detail">詳細</a></td>
                     </tr>
                     @endforeach
@@ -109,6 +88,4 @@
             @endif
         </div>
     </div>
-
-</body>
-</html>
+@endsection
