@@ -9,7 +9,9 @@
 
     <link rel="stylesheet" href="{{ asset('css/sanitize.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/common.css') }}" />
-
+    @if(Route::currentRouteName() == 'login' || Route::currentRouteName() == 'register')
+        <link rel="stylesheet" href="{{ asset('css/auth.css') }}" />
+    @endif
     @yield('css')
 </head>
 
