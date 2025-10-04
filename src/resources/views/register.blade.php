@@ -6,7 +6,7 @@
     <div class="auth-container">
         <h1 class="heading">Register</h1>
 
-        <form action="{{ route('register') }}" method="post">
+        <form action="{{ route('register') }}" method="post" class="auth-card">
             @csrf
 
             <div class="form__group">

@@ -1,7 +1,7 @@
 /* 共通のフォント設定 */
 body {
     font-family: "Noto Sans JP", "Inter", sans-serif;
-    background-color: #F8F5F0; /* 全体の薄いベージュの背景 */
+    background-color: #F8F5F0;
     color: #333;
     margin: 0;
     padding: 0;
@@ -24,10 +24,19 @@ body {
 }
 
 .header__logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     font-size: 24px;
     font-weight: bold;
     color: #7A554A; /* ロゴの落ち着いたブラウン */
     text-decoration: none;
+}
+
+.header__nav {
+    /* ヘッダー全体に対して最も右側に配置されるようにする */
+    margin-left: auto;
+    z-index: 10; /* ロゴの上に重ならないようにする */
 }
 
 /* ヘッダーの管理者向けナビゲーション */
@@ -60,7 +69,6 @@ main {
 .content {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 4%;
 }
 
 .heading {

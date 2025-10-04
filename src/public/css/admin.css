@@ -1,0 +1,273 @@
+/* --------------------------------------
+ * 管理画面共通スタイル (admin.blade.php, admin/detail.blade.php)
+ * -------------------------------------- */
+
+.heading {
+    color: #333; /* 管理画面のヘッダーは落ち着いた黒 */
+}
+
+/* --------------------------------------
+ * 検索フォームエリア
+ * -------------------------------------- */
+.search-form-container {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+    margin-bottom: 30px;
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+/* 検索アイテムのベーススタイル */
+.search-item {
+    flex: 1 1 200px; /* 最小幅200pxで折り返す */
+}
+
+.search-item--wide {
+    flex: 1 1 300px; /* キーワード検索など、幅広にしたいアイテム */
+}
+
+.search-item__input,
+.search-item__select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background-color: #F8F5F0; /* ベージュの背景 */
+    box-sizing: border-box;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+}
+
+/* ボタン群 */
+.search-button-group {
+    flex: 1 1 200px;
+    display: flex;
+    gap: 10px;
+}
+
+.button--search,
+.button--reset {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    border-radius: 3px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button--search {
+    background-color: #7A554A; /* 検索ボタンはブラウン */
+    color: #fff;
+}
+.button--search:hover {
+    background-color: #926A5E;
+}
+
+.button--reset {
+    background-color: #eee; /* リセットボタンは薄い灰色 */
+    color: #555;
+    border: 1px solid #ddd;
+}
+.button--reset:hover {
+    background-color: #ddd;
+}
+
+/* --------------------------------------
+ * ユーティリティ行（エクスポート・ページネーション）
+ * -------------------------------------- */
+.utility-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.button--export {
+    background: none;
+    border: 1px solid #7A554A;
+    color: #7A554A;
+    padding: 8px 20px;
+    border-radius: 3px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+.button--export:hover {
+    background-color: #7A554A;
+    color: #fff;
+}
+
+/* ページネーションリンクのスタイル（Laravel標準に合わせる） */
+.pagination-links nav {
+    /* Laravelのデフォルトスタイルを調整 */
+    display: flex;
+    align-items: center;
+}
+.pagination-links nav > div {
+    /* 「Showing X to Y of Z results」のエリア */
+    font-size: 14px;
+    color: #555;
+    margin-right: 15px;
+}
+.pagination-links .pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.pagination-links .page-item {
+    margin: 0 2px;
+}
+.pagination-links .page-link {
+    display: block;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    text-decoration: none;
+    color: #7A554A;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+.pagination-links .page-item.active .page-link {
+    background-color: #7A554A;
+    color: #fff;
+    border-color: #7A554A;
+}
+.pagination-links .page-link:hover:not(.active) {
+    background-color: #f0f0f0;
+}
+
+/* --------------------------------------
+ * お問い合わせ一覧テーブル
+ * -------------------------------------- */
+.contact-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 5px;
+    overflow: hidden; /* 角丸内でボーダーを隠すため */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.contact-table th,
+.contact-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #333;
+}
+
+.contact-table th {
+    background-color: #F8F5F0; /* 見出し行はベージュ */
+    font-weight: bold;
+    color: #555;
+}
+
+.contact-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 詳細ボタン */
+.button--detail {
+    background-color: #7A554A;
+    color: #fff;
+    padding: 6px 15px;
+    border: none;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: inline-block;
+}
+.button--detail:hover {
+    background-color: #926A5E;
+}
+
+/* --------------------------------------
+ * 詳細画面 (admin/detail.blade.php)
+ * -------------------------------------- */
+
+.detail-card {
+    background-color: #fff;
+    width: 100%;
+    max-width: 650px; 
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.detail-table th,
+.detail-table td {
+    padding: 15px 20px;
+    border: 1px solid #eee;
+    font-size: 14px;
+}
+
+.detail-table th {
+    width: 35%;
+    background-color: #F8F5F0; /* 左側のベージュのラベル */
+    text-align: left;
+    font-weight: bold;
+    color: #555;
+}
+
+.detail-table td {
+    width: 65%;
+    background-color: #fff;
+    text-align: left;
+    line-height: 1.6;
+    white-space: pre-wrap; /* detail内容の改行を保持 */
+}
+
+/* 削除ボタン */
+.button--delete-form {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.button--delete {
+    background-color: #dc3545; /* 赤色 */
+    color: #fff;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 3px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.button--delete:hover {
+    background-color: #c82333;
+}
+
+/* データがない場合のメッセージ */
+.empty-message {
+    text-align: center;
+    color: #777;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 5px;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}

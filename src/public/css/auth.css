@@ -5,14 +5,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: calc(100vh - 80px); 
+    min-height: calc(100vh - 80px);
     padding: 0;
 }
 
 .heading {
     color: #333;
     font-size: 24px;
-    font-weight: normal; 
+    font-weight: normal;
     margin-top: 0;
     margin-bottom: 30px;
 }
@@ -20,11 +20,13 @@
 .auth-card {
     background-color: #fff;
     width: 100%;
-    max-width: 450px; 
+    max-width: 450px;
     border-radius: 5px;
+    margin: auto;
     padding: 30px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     border: 1px solid #eee;
+    text-align: center;
 }
 
 /* フォームグループ */

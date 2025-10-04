@@ -24,7 +24,7 @@ body {
     width: 100%;
     max-width: 700px;
     margin: 50px auto;
-    padding: 40px;
+    padding: 10px;
     background-color: #fff;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -161,6 +161,7 @@ textarea {
 .confirm-table th {
     width: 30%;
     font-weight: bold;
+    background-color:#7a554a5d;
     color: #555;
 }
 .confirm-table td {

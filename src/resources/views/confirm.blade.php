@@ -12,7 +12,7 @@
 
 @section('content')
     <div class="content">
-        <h1 class="heading">お問い合わせ内容確認</h1>
+        <h1 class="heading">Confirm</h1>
 
         <form class="form" action="{{ route('contact.store') }}" method="post">
             @csrf
